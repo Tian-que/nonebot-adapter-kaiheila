@@ -28,6 +28,8 @@ from .model import (
     ChannelMessagesReturn,
     ChannelRoleSyncResult,
     GetUserJoinedChannelReturn,
+    VoiceJoinReturn,
+    VoiceListReturn,
 )
 
 
@@ -103,6 +105,10 @@ api_method_map = {
     "user/me": ApiMethod("GET", User),
     "user/offline": ApiMethod("POST", None),
     "user/view": ApiMethod("GET", User),
+    "voice/join": ApiMethod("POST", VoiceJoinReturn),
+    "voice/list": ApiMethod("GET", VoiceListReturn),
+    "voice/leave": ApiMethod("POST", None),
+    "voice/keep-alive": ApiMethod("POST", None),
 }
 
 

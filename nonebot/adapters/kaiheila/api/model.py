@@ -496,6 +496,38 @@ class InvitesReturn(ListReturn):
     """邀请列表"""
 
 
+class VoiceJoinReturn(BaseModel):
+    ip: str
+    """媒体服务器的推流ip"""
+    port: int  # 与文档类型不一致(2025/6/25)
+    """媒体服务器的推流端口"""
+    rtcp_mux: bool
+    """是否将rtcp与rtp使用同一个端口进行传输,如果为true,推流地址应该为 rtp://ip:port"""
+    rtcp_port: int
+    """媒体服务器的rtcp推流端口.如果使用rtcp_mux，请忽略该参数。如果不使用rtcp_mux，则推流地址中需要写上rtcpport，如: rtp://xxx:port?rtcpport=rtcpPort"""
+    bitrate: int
+    """当前语音房间要求的比特率,系统会检测机器人的推流码率, 如果超速(正常推流由于各种原因会在码率上下浮动，请不要超过120%)会被关闭，甚至处罚，请遵照比特率进行推流"""
+    audio_ssrc: int  # 与文档类型不一致(2025/6/25)
+    """最终的ssrc"""
+    audio_pt: int  # 与文档类型不一致(2025/6/25)
+    """最终的payload_type"""
+
+
+class VoiceChannel(BaseModel):
+    id_: str = Field("", alias="id")
+    """频道id"""
+    guild_id: str
+    """服务器id"""
+    parent_id: str
+    """频道的父频道id"""
+    name: str
+    """频道名"""
+
+
+class VoiceListReturn(ListReturn):
+    channels: Optional[List[VoiceChannel]] = Field(None, alias="items")
+
+
 __all__ = (
     "User",
     "Role",
@@ -540,4 +572,7 @@ __all__ = (
     "GuildEmojisReturn",
     "Invite",
     "InvitesReturn",
+    "VoiceJoinReturn",
+    "VoiceListReturn",
+    "VoiceChannel"
 )
