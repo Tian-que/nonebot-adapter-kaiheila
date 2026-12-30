@@ -4,7 +4,7 @@ from io import StringIO
 from collections import UserDict
 from typing import Any, Dict, Tuple, Optional, Protocol, runtime_checkable
 
-from nonebot.utils import logger_wrapper
+from nonebot.utils import escape_tag, logger_wrapper
 from nonebot.internal.driver import Response
 
 from .exception import ActionFailed
@@ -74,7 +74,7 @@ def _handle_api_result(response: Response) -> Any:
     """
     result = json.loads(response.content)
     if isinstance(result, dict):
-        log("DEBUG", "API result " + str(result))
+        log("DEBUG", "API result " + escape_tag(str(result)))
         if result.get("code") != 0:
             raise ActionFailed(response)
         else:
